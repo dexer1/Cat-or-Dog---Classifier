@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cat or Dog — Classifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="card">
+        <header>
+          <h1>Cat or Dog</h1>
+          <p class="muted">Upload an image and the model will identify who is in it.</p>
+        </header>
+
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+          <label class="dropzone" id="dropzone">
+            <input type="file" name="image" id="fileinput" accept="image/*" required>
+            <div class="dz-content">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10l5-5 5 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 5v12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>Drag an image here or click to choose</div>
+            </div>
+          </label>
+
+          <div class="preview" id="preview">
+            {% if image_data %}
+              <img src="{{ image_data }}" alt="preview">
+            {% else %}
+              <div class="placeholder">No image</div>
+            {% endif %}
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Analyze</button>
+          </div>
+        </form>
+
+        {% if result %}
+        <section class="result">
+            <h2>Result: <span class="label">{{ result }}</span></h2>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label">Cat</div>
+              <div class="bar">
+                <div class="bar-fill" style="width: {{ cat_prob }}%"></div>
+              </div>
+              <div class="bar-value">{{ cat_prob }}%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Dog</div>
+              <div class="bar">
+                <div class="bar-fill dog" style="width: {{ dog_prob }}%"></div>
+              </div>
+              <div class="bar-value">{{ dog_prob }}%</div>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
